@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conecta Empleo: oportunidades laborales, comparación de ofertas y orientación profesional.">
+  <title>Conecta Empleo | Encuentra tu siguiente oportunidad</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Conecta Empleo, inicio">
+      <span class="brand-mark">CE</span><span>Conecta<span class="brand-light">Empleo</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Segmentos de usuario">
+      <button class="nav-link active" data-screen="student">Estudiantes</button>
+      <button class="nav-link" data-screen="professional">Profesionales</button>
+      <button class="nav-link" data-screen="career">Cambio de sector</button>
+    </nav>
+    <button class="avatar" aria-label="Perfil de usuario">JC</button>
+  </header>
+
+  <main class="container">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">TU FUTURO PROFESIONAL COMIENZA AQUÍ</p>
+        <h1 id="page-title">¡Hola, estudiante!</h1>
+        <p class="muted" id="page-subtitle">Encuentra prácticas y tu primera oportunidad laboral.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true"><span>✦</span><span>↗</span><span>●</span></div>
+    </section>
+
+    <section id="student-screen" class="screen active" aria-labelledby="student-heading">
+      <div class="content-grid">
+        <div class="main-column">
+          <div class="search-panel">
+            <label class="search-box"><span>⌕</span><input id="student-search" type="search" placeholder="Buscar puesto, empresa o habilidad"></label>
+            <select id="student-filter" aria-label="Filtrar oportunidades">
+              <option value="all">Todas las oportunidades</option>
+              <option value="Prácticas">Prácticas</option>
+              <option value="Primer empleo">Primer empleo</option>
+            </select>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">SELECCIÓN PARA TI</p><h2 id="student-heading">Ofertas recomendadas</h2></div><span class="count">03 ofertas</span></div>
+          <div class="job-list" id="student-jobs">
+            <article class="job-card">
+              <div class="company-icon purple">⌘</div><div class="job-info"><h3>Practicante de desarrollo web</h3><p>NovaTech · Lima · Híbrido</p><div class="tags"><span>Prácticas</span><span>Sin experiencia</span></div></div><button class="save-btn" aria-label="Guardar oferta">♡</button>
+              <button class="btn btn-primary apply-btn">Postular</button>
+            </article>
+            <article class="job-card">
+              <div class="company-icon blue">✳</div><div class="job-info"><h3>Asistente de soporte TI</h3><p>Grupo Andino · Lima · Presencial</p><div class="tags"><span>Primer empleo</span><span>Estudiante</span></div></div><button class="save-btn" aria-label="Guardar oferta">♡</button>
+              <button class="btn btn-outline apply-btn">Ver oferta</button>
+            </article>
+            <article class="job-card">
+              <div class="company-icon orange">▣</div><div class="job-info"><h3>Practicante de análisis de datos</h3><p>DataLab · Remoto</p><div class="tags"><span>Prácticas</span><span>Excel</span></div></div><button class="save-btn" aria-label="Guardar oferta">♡</button>
+              <button class="btn btn-outline apply-btn">Ver oferta</button>
+            </article>
+          </div>
+        </div>
+        <aside class="side-column">
+          <div class="ai-card"><div class="ai-heading"><span class="sparkle">✦</span><div><p class="eyebrow">ASISTENTE INTELIGENTE</p><h3>Empleos para tu perfil</h3></div></div><p>Encontramos oportunidades según tu carrera y habilidades.</p><button class="btn btn-ai" id="student-ai">Ver recomendaciones</button><p class="ai-result" id="student-ai-result" aria-live="polite"></p></div>
+          <div class="progress-card"><p class="eyebrow">TU PERFIL</p><h3>Completa tu perfil</h3><div class="progress-track"><span style="width:70%"></span></div><strong>70 %</strong><p class="muted small">Añade tus habilidades para mejorar tus recomendaciones.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="professional-screen" class="screen" aria-labelledby="professional-heading">
+      <div class="section-heading"><div><p class="eyebrow">DECIDE CON INFORMACIÓN</p><h2 id="professional-heading">Compara oportunidades</h2><p class="muted">Evalúa las condiciones antes de postular.</p></div><span class="count">Comparador</span></div>
+      <div class="compare-grid">
+        <article class="offer-card"><div class="offer-top"><span class="company-icon purple">⌘</span><span class="tag-featured">OFERTA A</span></div><h3>Analista de sistemas</h3><p class="muted">Innova Digital · Lima</p><p class="salary">S/ 4,000 <small>/ mes</small></p><div class="offer-details"><span>◷ Híbrido</span><span>✓ Beneficios</span><span>3 años de experiencia</span></div><button class="btn btn-outline choose-offer">Seleccionar oferta A</button></article>
+        <article class="offer-card highlighted"><div class="offer-top"><span class="company-icon blue">✳</span><span class="tag-featured">OFERTA B</span></div><h3>Desarrollador de software</h3><p class="muted">Pixel Labs · Remoto</p><p class="salary">S/ 4,500 <small>/ mes</small></p><div class="offer-details"><span>⌂ Remoto</span><span>✓ Beneficios</span><span>3 años de experiencia</span></div><button class="btn btn-primary choose-offer">Seleccionar oferta B</button></article>
+      </div>
+      <div class="ai-card compare-ai"><div class="ai-heading"><span class="sparkle">✦</span><div><p class="eyebrow">ANÁLISIS CON IA</p><h3>Comparación inteligente</h3></div></div><p id="compare-result" aria-live="polite">La oferta B presenta una remuneración mayor y modalidad remota.</p><button class="btn btn-ai" id="compare-ai">Analizar ofertas</button></div>
+    </section>
+
+    <section id="career-screen" class="screen" aria-labelledby="career-heading">
+      <div class="section-heading"><div><p class="eyebrow">NUEVOS CAMINOS, NUEVAS OPORTUNIDADES</p><h2 id="career-heading">Descubre tu potencial</h2><p class="muted">Identifica tus habilidades y planifica tu transición.</p></div><span class="count">Mi desarrollo</span></div>
+      <div class="content-grid career-grid">
+        <div class="main-column">
+          <div class="panel"><div class="section-heading compact"><h3>Mis habilidades</h3><button class="text-btn" id="edit-skills">Editar</button></div>
+            <div class="skill-row"><span>Comunicación</span><strong>Avanzado</strong><div class="skill-track"><i style="width:90%"></i></div></div>
+            <div class="skill-row"><span>Herramientas digitales</span><strong>Intermedio</strong><div class="skill-track"><i style="width:62%"></i></div></div>
+            <div class="skill-row"><span>Programación</span><strong>Básico</strong><div class="skill-track"><i style="width:28%"></i></div></div>
+          </div>
+          <div class="panel course-panel"><div class="course-icon">▤</div><div><p class="eyebrow">CURSO RECOMENDADO</p><h3>Fundamentos de programación</h3><p class="muted small">Capacitación online · Nivel inicial</p></div><button class="btn btn-primary" id="course-btn">Ver curso</button></div>
+        </div>
+        <aside class="side-column"><div class="ai-card"><div class="ai-heading"><span class="sparkle">✦</span><div><p class="eyebrow">ORIENTACIÓN CON IA</p><h3>Tu siguiente paso</h3></div></div><p>Por tus habilidades, podrías explorar el sector tecnológico.</p><button class="btn btn-ai" id="career-ai">Generar orientación</button><p class="ai-result" id="career-ai-result" aria-live="polite"></p></div><div class="panel"><p class="eyebrow">OPORTUNIDAD COMPATIBLE</p><h3>Asistente de soporte tecnológico</h3><span class="match">82 % de compatibilidad</span></div></aside>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <footer><span>© 2026 Conecta Empleo</span><span>Tu talento encuentra oportunidades.</span></footer>
+</body>
+</html>
